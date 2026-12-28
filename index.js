@@ -3,29 +3,25 @@ import { ReadlineParser } from '@serialport/parser-readline'
 
 const port = new SerialPort({ path: 'COM3', baudRate: 9600 })
 const parser = port.pipe(new ReadlineParser({ delimiter: '\n' }))
+let lastIsLeave
 
-// Receive
 parser.on('data', (data) => {
-  const message = data.trim()
-  console.log(message)
+  const distance = Number(data.trim())
+  console.log(distance)
+
+  const isLeave = distance > 980
+  if (isLeave === lastIsLeave) return
+  lastIsLeave = isLeave
+
+  if (isLeave) {
+    sendCommand('9_Off')
+    sendCommand('11_On')
+  } else {
+    sendCommand('9_On')
+    sendCommand('11_Off')
+  }
 })
 
-// Send
 function sendCommand(cmd) {
   port.write(`${cmd}\n`)
 }
-
-// After connection
-port.on('open', () => {
-  setTimeout(() => {
-    sendCommand('9_On')
-    sendCommand('10_On')
-    sendCommand('11_On')
-  }, 2000)
-
-  setTimeout(() => {
-    sendCommand('9_Off')
-    sendCommand('10_Off')
-    sendCommand('11_Off')
-  }, 4000)
-})
