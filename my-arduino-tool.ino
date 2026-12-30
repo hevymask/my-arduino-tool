@@ -1,13 +1,10 @@
-const int greenLedPin = 9;
-const int yellowLedPin = 10;
-const int redLedPin = 11;
 int sensorValue;
 
 void setup() {
   Serial.begin(9600);
-  pinMode(greenLedPin, OUTPUT);
-  pinMode(yellowLedPin, OUTPUT);
-  pinMode(redLedPin, OUTPUT);
+  pinMode(9, OUTPUT);
+  pinMode(10, OUTPUT);
+  pinMode(11, OUTPUT);
 }
 
 void loop() {

@@ -1,2 +1,7 @@
 # Unnecessary
 node_modules/
+dist/
+paraglide/cache/
+tsconfig.tsbuildinfo
+src/routeTree.gen.ts
+src/paraglide/
